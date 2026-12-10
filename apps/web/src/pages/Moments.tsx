@@ -18,7 +18,8 @@ interface Moment {
   caption: string;
   date: string;
   location: string;
-  url: string;
+  /** LinkedIn post; the "Post" link is hidden when absent. */
+  url?: string;
   /** Champion moments get the accent badge. */
   win?: boolean;
   photos: Photo[];
@@ -26,6 +27,15 @@ interface Moment {
 
 // Newest first. The first moment is featured full width; each moment's first photo is its cover.
 const MOMENTS: Moment[] = [
+  {
+    placement: "Champion",
+    event: "Spring Fest Hackathon",
+    caption: "Medals at the prize giving ceremony.",
+    date: "2026",
+    location: "Cumilla, BD",
+    win: true,
+    photos: [{ src: img("spring-fest-hackathon.jpg"), alt: "Winning team with medals at the Spring Fest prize giving ceremony" }],
+  },
   {
     placement: "1st Runners Up",
     event: "BAIUST Fall Fest Hackathon",
@@ -132,15 +142,17 @@ function MomentTile({
             <MapPin className="h-3.5 w-3.5" aria-hidden />
             {moment.location} · {moment.date}
           </span>
-          <a
-            href={moment.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`${moment.event} on LinkedIn`}
-            className="inline-flex items-center gap-1 font-bold text-fg hover:text-accent"
-          >
-            Post <ExternalLink className="h-3.5 w-3.5" aria-hidden />
-          </a>
+          {moment.url && (
+            <a
+              href={moment.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${moment.event} on LinkedIn`}
+              className="inline-flex items-center gap-1 font-bold text-fg hover:text-accent"
+            >
+              Post <ExternalLink className="h-3.5 w-3.5" aria-hidden />
+            </a>
+          )}
         </div>
       </div>
     </article>
