@@ -37,6 +37,19 @@ const MOMENTS: Moment[] = [
     photos: [{ src: img("spring-fest-hackathon.jpg"), alt: "Winning team with medals at the Spring Fest prize giving ceremony" }],
   },
   {
+    placement: "Attendee",
+    event: "Bangladesh AI Business Summit",
+    caption: "People, business, intelligence: a day of AI talks at BCFCC.",
+    date: "2026",
+    location: "Dhaka, BD",
+    photos: [
+      { src: img("ai-summit-2.jpg"), alt: "Three friends in front of the Bangladesh AI Business Summit 2026 banner" },
+      { src: img("ai-summit-1.jpg"), alt: "Standing with friends at the summit entrance display", focus: "50% 40%" },
+      { src: img("ai-summit-3.jpg"), alt: "Posing under the chandeliers inside the conference center", focus: "50% 45%" },
+      { src: img("ai-summit-4.jpg"), alt: "The packed main hall of the Bangladesh-China Friendship Conference Center", focus: "50% 60%" },
+    ],
+  },
+  {
     placement: "1st Runners Up",
     event: "BAIUST Fall Fest Hackathon",
     caption: "Receiving the hackathon trophy with the team.",
@@ -76,7 +89,27 @@ const MOMENTS: Moment[] = [
     date: "2023",
     location: "Cumilla, BD",
     url: "https://lnkd.in/p/ghSGc4GC",
-    photos: [{ src: img("devfest-hackathon.jpg"), alt: "Team holding the Devfest Second Runner Up board" }],
+    photos: [
+      { src: img("devfest-hackathon.jpg"), alt: "Team holding the Devfest Second Runner Up board" },
+      { src: img("devfest-team.jpg"), alt: "Team receiving the Devfest runner up prize on stage with the judges" },
+    ],
+  },
+  {
+    placement: "Software Engineer",
+    event: "BCC Internship",
+    caption: "Team Telescopium at BAIUST Computer Club.",
+    date: "2025 – 2026",
+    location: "Cumilla, BD",
+    photos: [{ src: img("bcc-internship.jpg"), alt: "Team Telescopium receiving a project award at BAIUST Computer Club" }],
+  },
+  {
+    placement: "Hacking Day",
+    event: "Devfest AI Hackathon",
+    caption: "Heads down at the team table, building through the day.",
+    date: "2023",
+    location: "Cumilla, BD",
+    url: "https://lnkd.in/p/ghSGc4GC",
+    photos: [{ src: img("devfest-hacking.jpg"), alt: "Team discussing ideas at their table during the Devfest hackathon" }],
   },
 ];
 
