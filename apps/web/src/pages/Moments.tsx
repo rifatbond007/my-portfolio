@@ -18,7 +18,8 @@ interface Moment {
   caption: string;
   date: string;
   location: string;
-  url: string;
+  /** LinkedIn post; the "Post" link is hidden when absent. */
+  url?: string;
   /** Champion moments get the accent badge. */
   win?: boolean;
   photos: Photo[];
@@ -26,6 +27,28 @@ interface Moment {
 
 // Newest first. The first moment is featured full width; each moment's first photo is its cover.
 const MOMENTS: Moment[] = [
+  {
+    placement: "Champion",
+    event: "Spring Fest Hackathon",
+    caption: "Medals at the prize giving ceremony.",
+    date: "2026",
+    location: "Cumilla, BD",
+    win: true,
+    photos: [{ src: img("spring-fest-hackathon.jpg"), alt: "Winning team with medals at the Spring Fest prize giving ceremony" }],
+  },
+  {
+    placement: "Attendee",
+    event: "Bangladesh AI Business Summit",
+    caption: "People, business, intelligence: a day of AI talks at BCFCC.",
+    date: "2026",
+    location: "Dhaka, BD",
+    photos: [
+      { src: img("ai-summit-2.jpg"), alt: "Three friends in front of the Bangladesh AI Business Summit 2026 banner" },
+      { src: img("ai-summit-1.jpg"), alt: "Standing with friends at the summit entrance display", focus: "50% 40%" },
+      { src: img("ai-summit-3.jpg"), alt: "Posing under the chandeliers inside the conference center", focus: "50% 45%" },
+      { src: img("ai-summit-4.jpg"), alt: "The packed main hall of the Bangladesh-China Friendship Conference Center", focus: "50% 60%" },
+    ],
+  },
   {
     placement: "1st Runners Up",
     event: "BAIUST Fall Fest Hackathon",
@@ -66,7 +89,27 @@ const MOMENTS: Moment[] = [
     date: "2023",
     location: "Cumilla, BD",
     url: "https://lnkd.in/p/ghSGc4GC",
-    photos: [{ src: img("devfest-hackathon.jpg"), alt: "Team holding the Devfest Second Runner Up board" }],
+    photos: [
+      { src: img("devfest-hackathon.jpg"), alt: "Team holding the Devfest Second Runner Up board" },
+      { src: img("devfest-team.jpg"), alt: "Team receiving the Devfest runner up prize on stage with the judges" },
+    ],
+  },
+  {
+    placement: "Software Engineer",
+    event: "BCC Internship",
+    caption: "Team Telescopium at BAIUST Computer Club.",
+    date: "2025 – 2026",
+    location: "Cumilla, BD",
+    photos: [{ src: img("bcc-internship.jpg"), alt: "Team Telescopium receiving a project award at BAIUST Computer Club" }],
+  },
+  {
+    placement: "Hacking Day",
+    event: "Devfest AI Hackathon",
+    caption: "Heads down at the team table, building through the day.",
+    date: "2023",
+    location: "Cumilla, BD",
+    url: "https://lnkd.in/p/ghSGc4GC",
+    photos: [{ src: img("devfest-hacking.jpg"), alt: "Team discussing ideas at their table during the Devfest hackathon" }],
   },
 ];
 
@@ -132,15 +175,17 @@ function MomentTile({
             <MapPin className="h-3.5 w-3.5" aria-hidden />
             {moment.location} · {moment.date}
           </span>
-          <a
-            href={moment.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`${moment.event} on LinkedIn`}
-            className="inline-flex items-center gap-1 font-bold text-fg hover:text-accent"
-          >
-            Post <ExternalLink className="h-3.5 w-3.5" aria-hidden />
-          </a>
+          {moment.url && (
+            <a
+              href={moment.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${moment.event} on LinkedIn`}
+              className="inline-flex items-center gap-1 font-bold text-fg hover:text-accent"
+            >
+              Post <ExternalLink className="h-3.5 w-3.5" aria-hidden />
+            </a>
+          )}
         </div>
       </div>
     </article>
